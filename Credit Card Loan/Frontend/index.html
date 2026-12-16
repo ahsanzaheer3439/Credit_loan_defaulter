@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Credit Risk & Loan Default Predictor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <span class="badge">ML Risk Engine • Random Forest</span>
+        <h1>Loan Default Risk Assessment</h1>
+        <p>Evaluate borrower creditworthiness using a tuned Random Forest classification pipeline.</p>
+      </div>
+      <div class="presets">
+        <button type="button" class="btn-outline" id="presetLow">Fill Low Risk</button>
+        <button type="button" class="btn-outline" id="presetHigh">Fill High Risk</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <form id="predictionForm" class="card form-card">
+        <h2>Applicant & Loan Details</h2>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="person_age">Applicant Age (Years)</label>
+            <input type="number" id="person_age" name="person_age" min="18" max="99" value="29" required />
+          </div>
+
+          <div class="field">
+            <label for="person_income">Annual Income ($)</label>
+            <input type="number" id="person_income" name="person_income" min="1000" step="500" value="75000" required />
+          </div>
+
+          <div class="field">
+            <label for="person_home_ownership">Home Ownership</label>
+            <select id="person_home_ownership" name="person_home_ownership" required>
+              <option value="MORTGAGE" selected>MORTGAGE</option>
+              <option value="RENT">RENT</option>
+              <option value="OWN">OWN</option>
+              <option value="OTHER">OTHER</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="person_emp_length">Employment Length (Years)</label>
+            <input type="number" id="person_emp_length" name="person_emp_length" min="0" max="79" step="0.5" value="6" required />
+          </div>
+
+          <div class="field">
+            <label for="loan_intent">Loan Purpose</label>
+            <select id="loan_intent" name="loan_intent" required>
+              <option value="HOMEIMPROVEMENT" selected>HOMEIMPROVEMENT</option>
+              <option value="EDUCATION">EDUCATION</option>
+              <option value="MEDICAL">MEDICAL</option>
+              <option value="VENTURE">VENTURE</option>
+              <option value="PERSONAL">PERSONAL</option>
+              <option value="DEBTCONSOLIDATION">DEBTCONSOLIDATION</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="loan_grade">Loan Grade (A = Safest, G = Riskiest)</label>
+            <select id="loan_grade" name="loan_grade" required>
+              <option value="A" selected>A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="D">D</option>
+              <option value="E">E</option>
+              <option value="F">F</option>
+              <option value="G">G</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="loan_int_rate">Interest Rate (%)</label>
+            <input type="number" id="loan_int_rate" name="loan_int_rate" min="1" max="35" step="0.01" value="7.49" required />
+          </div>
+
+          <div class="field">
+            <label for="loan_percent_income">Loan-to-Income Ratio (0.00 – 1.00)</label>
+            <input type="number" id="loan_percent_income" name="loan_percent_income" min="0" max="1" step="0.01" value="0.11" required />
+          </div>
+
+          <div class="field">
+            <label for="cb_person_default_on_file">Prior Default on File</label>
+            <select id="cb_person_default_on_file" name="cb_person_default_on_file" required>
+              <option value="N" selected>No (N)</option>
+              <option value="Y">Yes (Y)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="cb_person_cred_hist_length">Credit History Length (Years)</label>
+            <input type="number" id="cb_person_cred_hist_length" name="cb_person_cred_hist_length" min="1" max="50" value="7" required />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" id="submitBtn">Evaluate Credit Risk</button>
+      </form>
+
+      <aside class="card result-card">
+        <h2>Risk Decision</h2>
+
+        <div id="placeholderState" class="placeholder">
+          <p>Enter applicant metrics and click <strong>Evaluate Credit Risk</strong> to inspect the default probability and underwriting recommendation.</p>
+        </div>
+
+        <div id="resultState" class="result-content hidden">
+          <div class="gauge-wrap">
+            <svg viewBox="0 0 200 120" class="gauge">
+              <path d="M 20 100 A 80 80 0 0 1 180 100" class="gauge-track" />
+              <path d="M 20 100 A 80 80 0 0 1 180 100" class="gauge-fill" id="gaugeFill" />
+            </svg>
+            <div class="gauge-value">
+              <span id="probPercent">0%</span>
+              <small>Default Probability</small>
+            </div>
+          </div>
+
+          <div id="decisionBanner" class="decision-banner">
+            <span id="riskLabel">—</span>
+            <p id="decisionSubtext">—</p>
+          </div>
+
+          <div class="meta-box">
+            <div class="meta-row">
+              <span>Binary Class Output</span>
+              <strong id="predictionCode">—</strong>
+            </div>
+            <div class="meta-row">
+              <span>Income Burden</span>
+              <strong id="burdenVal">—</strong>
+            </div>
+          </div>
+        </div>
+
+        <div id="errorBox" class="error-box hidden"></div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
